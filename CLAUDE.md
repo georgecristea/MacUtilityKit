@@ -24,6 +24,9 @@ Sources/MacUtilityKit/
   MUKPreviewPanel.swift    floating, non-activating preview panel
   MUKHardware.swift        chip / RAM / core detection
   MUKLaunchAtLoginManager.swift   LaunchAgent-based launch-at-login
+Sources/MUKUpdater/            (separate product, links Sparkle 2)
+  MUKUpdater.swift         MUKUpdater (background check, download, install when the app is idle),
+                           MUKUpdateSettings (settings rows)
 ```
 
 ## Conventions
@@ -48,5 +51,5 @@ swift build
 
 Pure SwiftUI/AppKit, no third-party dependencies, macOS 13+. To develop against an app, run
 `swift package edit MacUtilityKit --path ../MacUtilityKit` in the app repo. A change ships by
-tagging a new semver version here (`git tag 0.2.0 && git push --tags`), then bumping the app's
-dependency and `Package.resolved`.
+merging to `main`: the apps depend on the `main` branch (no version tags), and pick a change up with
+`swift package update MacUtilityKit`, which records the exact commit in their `Package.resolved`.
